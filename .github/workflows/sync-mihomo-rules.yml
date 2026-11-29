@@ -1,4 +1,4 @@
-name: Sync Surge BlockP2P to Mihomo Rule-Set
+name: Sync Surge BlockP2P & HTTPDNS to Mihomo Rule-Set
 
 on:
   push:
@@ -6,6 +6,8 @@ on:
     paths:
       - 'rule/surge/BlockP2P.list'
       - '.github/workflows/sync-mihomo-rules.yml'
+  schedule:
+    - cron: '0 4 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -18,23 +20,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Convert BlockP2P.list to Mihomo classical YAML
+      - name: Fetch VirgilClyne HTTPDNS.Block and merge with BlockP2P.list
         run: |
+          curl -fsSL "https://raw.githubusercontent.com/VirgilClyne/GetSomeFries/main/sgmodule/HTTPDNS.Block.sgmodule" -o /tmp/HTTPDNS.Block.sgmodule || true
           python3 - <<'EOF'
           import os, re
 
-          src = "rule/surge/BlockP2P.list"
+          p2p_src = "rule/surge/BlockP2P.list"
+          httpdns_src = "/tmp/HTTPDNS.Block.sgmodule"
           dst = "rule/mihomo/BlockPCDN_HTTPDNS.yaml"
           os.makedirs(os.path.dirname(dst), exist_ok=True)
 
           EXTRA_RULES = [
-              "DOMAIN-SUFFIX,dns.weixin.qq.com",
               "DOMAIN-SUFFIX,hdns.ksyun.com",
               "DOMAIN-SUFFIX,doh.ptlogin2.qq.com",
-              "IP-CIDR,119.29.29.98/32,no-resolve",
-              "IP-CIDR,119.29.29.99/32,no-resolve",
-              "IP-CIDR,203.107.1.0/24,no-resolve",
-              "IP-CIDR,180.76.76.200/32,no-resolve",
           ]
 
           SUPPORTED_PREFIXES = (
@@ -57,12 +56,11 @@ jobs:
                   seen.add(r)
                   rules.append(r)
 
-          with open(src, encoding="utf-8") as f:
+          with open(p2p_src, encoding="utf-8") as f:
               for raw in f:
-                  line = raw.strip()
+                  line = re.sub(r"\s+#.*$", "", raw.strip()).strip()
                   if not line or line.startswith("#"):
                       continue
-                  line = re.sub(r"\s+#.*$", "", line).strip()
                   if line.startswith(("URL-REGEX,", "AND,", "OR,")):
                       continue
                   if line.startswith("DEST-PORT,"):
@@ -70,12 +68,27 @@ jobs:
                   if any(line.startswith(p) for p in SUPPORTED_PREFIXES):
                       add_rule(line)
 
+          if os.path.exists(httpdns_src):
+              in_rule = False
+              with open(httpdns_src, encoding="utf-8") as f:
+                  for raw in f:
+                      s = raw.strip()
+                      if s.startswith("["):
+                          in_rule = (s == "[Rule]")
+                          continue
+                      if not in_rule or not s or s.startswith("#"):
+                          continue
+                      parts = [p.strip() for p in s.split(",")]
+                      if len(parts) >= 2 and parts[0] in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6"):
+                          r = f"{parts[0]},{parts[1]}" + (",no-resolve" if parts[0].startswith("IP-CIDR") else "")
+                          add_rule(r)
+
           for extra in EXTRA_RULES:
               add_rule(extra)
 
           out_lines = [
-              "# Auto-generated from rule/surge/BlockP2P.list + extra HTTPDNS rules",
-              "# Do not edit manually; update rule/surge/BlockP2P.list and GitHub Actions will auto-sync.",
+              "# Auto-generated from rule/surge/BlockP2P.list + VirgilClyne HTTPDNS.Block.sgmodule",
+              "# Do not edit manually; GitHub Actions auto-syncs on push and weekly.",
               "payload:",
           ] + [f"  - '{r}'" for r in rules]
 
@@ -92,6 +105,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Auto-sync rule/mihomo/BlockPCDN_HTTPDNS.yaml from BlockP2P.list [skip ci]"
+            git commit -m "Auto-sync rule/mihomo/BlockPCDN_HTTPDNS.yaml from BlockP2P & HTTPDNS [skip ci]"
             git push
           fi
