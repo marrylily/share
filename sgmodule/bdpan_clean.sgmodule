@@ -44,7 +44,14 @@ DOMAIN,cpc-service-square.iggrowth.cn,REJECT
 bdpan_clean = type=http-response,pattern=^https?:\/\/pan\.baidu\.com\/(api\/(getsyscfg|getconfig|notice\/list)|cms\/config|feed\/cardinfos|imagestory\/miner\/api\/v2\/picrecommend|aipic\/(online\/getcardlist|conf\/dynamicIsland|image\/story\/animationconf)|recommend\/(searchbox\/bottom|yunyiduo\/personal)|act\/api\/activityentry|buy\/ad\/(get|conf)|rest\/2\.0\/(pcs\/adv|membership\/(advertise\/dsp|product))),requires-body=1,max-size=524288,script-path=https://raw.githubusercontent.com/marrylily/share/main/JavaScript/bdpan_clean.js
 
 [URL Rewrite]
-^https?:\/\/pn\.baidu\.com\/iad\/ - reject-200
+# 百度网盘开屏源头接口 & 核心广告 SDK（直连模式 100% 生效，秒返空 JSON 防白屏）
+^https?:\/\/pn\.baidu\.com\/iad\/ - reject-dict
+^https?:\/\/afd\.baidu\.com\/afd\/ - reject-dict
+^https?:\/\/afdconf\.baidu\.com\/afd\/ - reject-dict
+^https?:\/\/mobads\.baidu\.com\/ - reject-dict
+^https?:\/\/mobads-pre-config\.cdn\.bcebos\.com\/ - reject-dict
+^https?:\/\/v2mi\.gdt\.qq\.com\/ - reject-dict
+^https?:\/\/api-access\.pangolin-sdk-toutiao1?\.com\/ - reject-dict
 
 [MITM]
-hostname = %APPEND% pan.baidu.com, pn.baidu.com
+hostname = %APPEND% pan.baidu.com, pn.baidu.com, afd.baidu.com, afdconf.baidu.com, mobads.baidu.com, mobads-pre-config.cdn.bcebos.com, v2mi.gdt.qq.com, api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com
