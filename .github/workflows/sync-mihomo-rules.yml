@@ -1,0 +1,97 @@
+name: Sync Surge BlockP2P to Mihomo Rule-Set
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'rule/surge/BlockP2P.list'
+      - '.github/workflows/sync-mihomo-rules.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Convert BlockP2P.list to Mihomo classical YAML
+        run: |
+          python3 - <<'EOF'
+          import os, re
+
+          src = "rule/surge/BlockP2P.list"
+          dst = "rule/mihomo/BlockPCDN_HTTPDNS.yaml"
+          os.makedirs(os.path.dirname(dst), exist_ok=True)
+
+          EXTRA_RULES = [
+              "DOMAIN-SUFFIX,dns.weixin.qq.com",
+              "DOMAIN-SUFFIX,hdns.ksyun.com",
+              "DOMAIN-SUFFIX,doh.ptlogin2.qq.com",
+              "IP-CIDR,119.29.29.98/32,no-resolve",
+              "IP-CIDR,119.29.29.99/32,no-resolve",
+              "IP-CIDR,203.107.1.0/24,no-resolve",
+              "IP-CIDR,180.76.76.200/32,no-resolve",
+          ]
+
+          SUPPORTED_PREFIXES = (
+              "DOMAIN,",
+              "DOMAIN-SUFFIX,",
+              "DOMAIN-KEYWORD,",
+              "DOMAIN-WILDCARD,",
+              "DOMAIN-REGEX,",
+              "IP-CIDR,",
+              "IP-CIDR6,",
+              "DST-PORT,",
+          )
+
+          rules = []
+          seen = set()
+
+          def add_rule(r):
+              r = r.strip()
+              if r and r not in seen:
+                  seen.add(r)
+                  rules.append(r)
+
+          with open(src, encoding="utf-8") as f:
+              for raw in f:
+                  line = raw.strip()
+                  if not line or line.startswith("#"):
+                      continue
+                  line = re.sub(r"\s+#.*$", "", line).strip()
+                  if line.startswith(("URL-REGEX,", "AND,", "OR,")):
+                      continue
+                  if line.startswith("DEST-PORT,"):
+                      line = "DST-PORT," + line[len("DEST-PORT,"):]
+                  if any(line.startswith(p) for p in SUPPORTED_PREFIXES):
+                      add_rule(line)
+
+          for extra in EXTRA_RULES:
+              add_rule(extra)
+
+          out_lines = [
+              "# Auto-generated from rule/surge/BlockP2P.list + extra HTTPDNS rules",
+              "# Do not edit manually; update rule/surge/BlockP2P.list and GitHub Actions will auto-sync.",
+              "payload:",
+          ] + [f"  - '{r}'" for r in rules]
+
+          with open(dst, "w", encoding="utf-8", newline="\n") as f:
+              f.write("\n".join(out_lines) + "\n")
+          print(f"Generated {len(rules)} rules -> {dst}")
+          EOF
+
+      - name: Commit updated Mihomo rule-set
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rule/mihomo/BlockPCDN_HTTPDNS.yaml
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Auto-sync rule/mihomo/BlockPCDN_HTTPDNS.yaml from BlockP2P.list [skip ci]"
+            git push
+          fi
