@@ -45,13 +45,13 @@ bdpan_clean = type=http-response,pattern=^https?:\/\/pan\.baidu\.com\/(api\/(get
 
 [URL Rewrite]
 # 百度网盘开屏源头接口 & 核心广告 SDK（直连模式 100% 生效，秒返空 JSON 防白屏）
-^https?:\/\/pn\.baidu\.com\/iad\/ - reject-dict
-^https?:\/\/afd\.baidu\.com\/afd\/ - reject-dict
-^https?:\/\/afdconf\.baidu\.com\/afd\/ - reject-dict
-^https?:\/\/mobads\.baidu\.com\/ - reject-dict
-^https?:\/\/mobads-pre-config\.cdn\.bcebos\.com\/ - reject-dict
-^https?:\/\/v2mi\.gdt\.qq\.com\/ - reject-dict
-^https?:\/\/api-access\.pangolin-sdk-toutiao1?\.com\/ - reject-dict
+^https?:\/\/pn\.baidu\.com\/iad\/ - reject-200
+^https?:\/\/afd\.baidu\.com\/afd\/ - reject-200
+^https?:\/\/afdconf\.baidu\.com\/afd\/ - reject-200
+^https?:\/\/mobads\.baidu\.com\/ - reject-200
+^https?:\/\/mobads-pre-config\.cdn\.bcebos\.com\/ - reject-200
+^https?:\/\/v2mi\.gdt\.qq\.com\/ - reject-200
+^https?:\/\/api-access\.pangolin-sdk-toutiao1?\.com\/ - reject-200
 
 [MITM]
 hostname = %APPEND% pan.baidu.com, pn.baidu.com, afd.baidu.com, afdconf.baidu.com, mobads.baidu.com, mobads-pre-config.cdn.bcebos.com, v2mi.gdt.qq.com, api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com
