@@ -1,4 +1,5 @@
-// 百度网盘 iOS 首页净化 + 彻底禁用内置 P2P/PCDN 上传与打洞 (Surge http-response script)
+// 百度网盘 iOS 首页净化 + 彻底去开屏广告 + 禁用内置 P2P/PCDN (Surge http-response script)
+// 适配百度网盘 iOS v13.38.0+
 const url = $request.url;
 if (!$response.body) {
   $done({});
@@ -7,13 +8,22 @@ if (!$response.body) {
     let obj = JSON.parse($response.body);
 
     if (url.includes("/feed/cardinfos")) {
+      // 清空首页信息流/灵感卡片，去掉旧版占位卡以尽量隐藏「灵感」分区标题
       if (obj.data) {
-        obj.data.cards = [{ card_id: "0", type: "0" }];
-        obj.data.count = 1;
+        obj.data.cards = [];
+        obj.data.list = [];
+        obj.data.count = 0;
+        obj.data.has_more = false;
         obj.data.cursor = "";
         obj.data.refreshnum = 0;
         obj.data.reset = true;
+        if (obj.data.tabs) obj.data.tabs = [];
+        if (obj.data.channels) obj.data.channels = [];
       }
+    } else if (url.includes("/recommend/yunyiduo/personal")) {
+      // 首页 AI / 云一朵 / 灵感卡片推荐接口
+      obj.data = {};
+      if (obj.list) obj.list = [];
     } else if (url.includes("/imagestory/miner/api/v2/picrecommend")) {
       if (obj.data) obj.data.list = [];
     } else if (url.includes("/aipic/online/getcardlist")) {
@@ -22,8 +32,31 @@ if (!$response.body) {
         obj.data.has_more = false;
         obj.data.extra_info = "";
       }
-    } else if (url.includes("/aipic/conf/dynamicIsland") || url.includes("/recommend/searchbox/bottom") || url.includes("/buy/ad/get")) {
+    } else if (
+      url.includes("/aipic/conf/dynamicIsland") ||
+      url.includes("/recommend/searchbox/bottom") ||
+      url.includes("/buy/ad/get") ||
+      url.includes("/rest/2.0/membership/advertise/dsp")
+    ) {
       obj.data = {};
+    } else if (url.includes("/buy/ad/conf")) {
+      // 关闭网盘开屏/广告竞价总配置
+      obj.data = {
+        mode: 0,
+        mode_v2: 0,
+        tag: 0,
+        tag_v2: 0,
+        ecpm: 0,
+        ecpm_v2: 0,
+        ecpm_v2_original: 0
+      };
+    } else if (url.includes("/rest/2.0/membership/product")) {
+      // 关闭广告位/横幅/二屏广告开关
+      if (obj.data) {
+        obj.data.secondary_ad_video = "0";
+        obj.data.advanced_search_before_banner = 0;
+        obj.data.advanced_search_after_banner = 0;
+      }
     } else if (url.includes("/aipic/image/story/animationconf")) {
       obj.conf = {};
     } else if (url.includes("/api/notice/list")) {
@@ -54,10 +87,13 @@ if (!$response.body) {
         if (item.conf_key === "public_system_setting" && item.value) {
           try {
             let val = JSON.parse(item.value);
-            // 首页回忆与推荐频道入口关闭
+            // 首页回忆、灵感与推荐频道入口关闭
             val.home_story_entrance_enable = 0;
             val.feedChannelBarTitleStringArray = [];
             val.feedChannelBarIdStringArray = [];
+            val.home_feed_enable = 0;
+            val.feed_home_switch = 0;
+            val.splash_ad_switch = 0;
             // 彻底关闭 P2P 下载与边播边走 P2P 模式
             val.p2pdownload_switch = 0;
             val.p2psdk_download_switch = 0;
@@ -125,7 +161,7 @@ if (!$response.body) {
           }
         ]
       };
-      // 2. 首页净化与关闭 MMKV 缓存
+      // 2. 首页净化与关闭 MMKV 缓存（同时禁用灵感/创意/推荐入口）
       obj.bdpan_multi_sections_home_config_area = {
         cfg_version: ver,
         cfg_list: [
@@ -155,7 +191,7 @@ if (!$response.body) {
         cfg_version: ver,
         cfg_list: [
           { cfg_version: 99, node_key: "bdpan_feed_home_config_launched_opt_node", open: "0" },
-          { cfg_version: 99, node_key: "bdpan_feed_home_config_auto_play_node", creativity_open: "0" },
+          { cfg_version: 99, node_key: "bdpan_feed_home_config_auto_play_node", creativity_open: "0", open: "0" },
           { cfg_version: 99, node_key: "bdpan_feed_home_config_recommend_node", open: "0" }
         ]
       };
