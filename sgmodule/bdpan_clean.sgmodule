@@ -8,9 +8,43 @@ DOMAIN,pop.pcsnetwork.netdisk.baidu.com,REJECT-DROP,pre-matching,extended-matchi
 IP-CIDR,111.20.4.14/32,REJECT-DROP,pre-matching,no-resolve
 IP-CIDR,113.24.226.67/32,REJECT-DROP,pre-matching,no-resolve
 IP-CIDR,116.179.34.69/32,REJECT-DROP,pre-matching,no-resolve
+# 百度网盘自有开屏/联盟广告
+DOMAIN,afd.baidu.com,REJECT
+DOMAIN,afdconf.baidu.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN,mobads-logs.baidu.com,REJECT
+DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
+DOMAIN,wn.pos.baidu.com,REJECT
+# 腾讯优量汇 / 穿山甲 / 第三方竞价开屏 SDK
+DOMAIN,v2mi.gdt.qq.com,REJECT
+DOMAIN,ipv4.gdt.qq.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,sdkquic.e.qq.com,REJECT
+DOMAIN,pgdt.ugdtimg.com,REJECT
+DOMAIN,adsmind.ugdtimg.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao1.com,REJECT
+DOMAIN,sf3-fe-tos.pglstatp-toutiao.com,REJECT
+DOMAIN,sf6-fe-tos.pglstatp-toutiao.com,REJECT
+DOMAIN,lf-cdn-tos.bytescm.com,REJECT
+DOMAIN,api-v3.mentamob.com,REJECT
+DOMAIN-SUFFIX,advlion.com,REJECT
+DOMAIN-SUFFIX,ubixioe.com,REJECT
+DOMAIN-SUFFIX,adwangmai.com,REJECT
+DOMAIN,sdk.beizi.biz,REJECT
+DOMAIN,sdktmp.hubcloud.com.cn,REJECT
+DOMAIN-SUFFIX,zhangyuyidong.cn,REJECT
+DOMAIN,ad-api.adn-plus.com.cn,REJECT
+DOMAIN,sdk-track.66mobi.com,REJECT
+DOMAIN,sdk.1rtb.net,REJECT
+DOMAIN-SUFFIX,yunxish.com,REJECT
+DOMAIN,cpc-service-square.iggrowth.cn,REJECT
 
 [Script]
-bdpan_clean = type=http-response,pattern=^https?:\/\/pan\.baidu\.com\/(api\/(getsyscfg|getconfig|notice\/list)|cms\/config|feed\/cardinfos|imagestory\/miner\/api\/v2\/picrecommend|aipic\/(online\/getcardlist|conf\/dynamicIsland|image\/story\/animationconf)|recommend\/searchbox\/bottom|act\/api\/activityentry|buy\/ad\/get|rest\/2\.0\/pcs\/adv),requires-body=1,max-size=524288,script-path=https://raw.githubusercontent.com/marrylily/share/main/JavaScript/bdpan_clean.js
+bdpan_clean = type=http-response,pattern=^https?:\/\/pan\.baidu\.com\/(api\/(getsyscfg|getconfig|notice\/list)|cms\/config|feed\/cardinfos|imagestory\/miner\/api\/v2\/picrecommend|aipic\/(online\/getcardlist|conf\/dynamicIsland|image\/story\/animationconf)|recommend\/(searchbox\/bottom|yunyiduo\/personal)|act\/api\/activityentry|buy\/ad\/(get|conf)|rest\/2\.0\/(pcs\/adv|membership\/(advertise\/dsp|product))),requires-body=1,max-size=524288,script-path=https://raw.githubusercontent.com/marrylily/share/main/JavaScript/bdpan_clean.js
+
+[URL Rewrite]
+^https?:\/\/pn\.baidu\.com\/iad\/ - reject-200
 
 [MITM]
-hostname = %APPEND% pan.baidu.com
+hostname = %APPEND% pan.baidu.com, pn.baidu.com
