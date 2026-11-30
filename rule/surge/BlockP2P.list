@@ -96,6 +96,8 @@ DOMAIN,upos-sz-302ppio.bilivideo.com
 DOMAIN,upos-sz-302kodo.bilivideo.com
 DOMAIN-WILDCARD,upos-sz-302*.bilivideo.com
 DOMAIN-WILDCARD,*-p2p-*.bilivideo.com
+# B站 PCDN（merry PCDN.list；只拦 edge 子域，个别 TV 端视频可能无法播放）
+DOMAIN-SUFFIX,edge.mountaintoys.cn
 
 # --- [百度系 (百度网盘/贴吧/爱奇艺联合节点)] ---
 DOMAIN-SUFFIX,pcdn.baidu.com
@@ -127,6 +129,9 @@ DOMAIN-SUFFIX,p2p-ali.douyucdn.cn
 DOMAIN-SUFFIX,p2pvod-ws.douyucdn.cn
 DOMAIN-SUFFIX,dyp2p-ali.douyucdn.cn
 DOMAIN-SUFFIX,dyp2p-hw.douyucdn.cn
+# 斗鱼 STUN 打洞
+DOMAIN-SUFFIX,stun.douyucdn.cn
+DOMAIN-SUFFIX,stun1.douyucdn.cn
 DOMAIN-SUFFIX,p2p.huya.com
 DOMAIN-SUFFIX,hcdn.huya.com
 DOMAIN-SUFFIX,pcdn.huya.com
@@ -152,6 +157,8 @@ DOMAIN-SUFFIX,bs58i.baishancdnx.com
 DOMAIN-SUFFIX,saxysec.com
 DOMAIN-SUFFIX,uhabo.com
 DOMAIN-SUFFIX,xycloud.com
+# 江西节点技术 (与 szbdyd.com 同一主体)
+DOMAIN-SUFFIX,pkoplink.com
 
 # --- [数据统计与追踪 (友盟/Firebase等)] ---
 DOMAIN,ulogs.umeng.com
@@ -238,6 +245,7 @@ DOMAIN-SUFFIX,baixingyllh.com
 # --- [新增：漏网 HTTPDNS 与 GSLB 边缘调度 (防下发纯 IP:443 PCDN)] ---
 DOMAIN-SUFFIX,paydns.wechatpay.cn
 DOMAIN-SUFFIX,smtcdns.com
+DOMAIN-SUFFIX,smtcdns.net
 DOMAIN-SUFFIX,tlivedns.com
 DOMAIN-SUFFIX,vegslb.com
 DOMAIN-SUFFIX,bdcgslb.com
