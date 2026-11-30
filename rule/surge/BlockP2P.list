@@ -159,6 +159,10 @@ DOMAIN-SUFFIX,uhabo.com
 DOMAIN-SUFFIX,xycloud.com
 # 江西节点技术 (与 szbdyd.com 同一主体)
 DOMAIN-SUFFIX,pkoplink.com
+# 云帆加速 (金山云边缘计算；Sukka / MosDNS)
+DOMAIN-SUFFIX,yfcloud.com
+# PCDN (Sukka reject-no-drop / MosDNS)
+DOMAIN-SUFFIX,ietheivaicai.com
 
 # --- [数据统计与追踪 (友盟/Firebase等)] ---
 DOMAIN,ulogs.umeng.com
@@ -235,12 +239,18 @@ IP-CIDR,116.179.34.69/32,no-resolve
 DOMAIN-SUFFIX,wmzfylgdsz.com
 DOMAIN-SUFFIX,zzcdnx.com
 DOMAIN-SUFFIX,baishancdnx.com
+# 白山云 (贵州白山云科技；Sukka / uselibrary / MosDNS)
+DOMAIN-SUFFIX,bsccdn.net
 DOMAIN-SUFFIX,ydycdn.com
+# 亿点云计算 (与 ydycdn.com 同一主体)
+DOMAIN-SUFFIX,ydycdn.cn
 DOMAIN-SUFFIX,dittocdn.com
 DOMAIN-SUFFIX,sjxydc.com
 DOMAIN-SUFFIX,cjjd14.com
 DOMAIN-SUFFIX,qtaeixd.com
 DOMAIN-SUFFIX,baixingyllh.com
+# PCDN (Sukka reject-no-drop)
+DOMAIN-SUFFIX,bvmlt.top
 
 # --- [新增：漏网 HTTPDNS 与 GSLB 边缘调度 (防下发纯 IP:443 PCDN)] ---
 DOMAIN-SUFFIX,paydns.wechatpay.cn
