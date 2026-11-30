@@ -98,6 +98,34 @@ DOMAIN-WILDCARD,upos-sz-302*.bilivideo.com
 DOMAIN-WILDCARD,*-p2p-*.bilivideo.com
 # B站 PCDN（merry PCDN.list；只拦 edge 子域，个别 TV 端视频可能无法播放）
 DOMAIN-SUFFIX,edge.mountaintoys.cn
+# B站 PCDN 伪装随机域名 (社区 AdGuard PCDN 名单)
+DOMAIN-SUFFIX,abcdefgaijkl.com
+DOMAIN-SUFFIX,wiebaijitamo.com
+DOMAIN-SUFFIX,abcdegghijkl.com
+DOMAIN-SUFFIX,opqrsduvwxyz.com
+DOMAIN-SUFFIX,zyxwvutsrqpo.com
+DOMAIN-SUFFIX,clipspacexyy.com
+DOMAIN-SUFFIX,netvisorhub.com
+DOMAIN-SUFFIX,lmnopqrstuvw.com
+DOMAIN-SUFFIX,quantazoomz.com
+DOMAIN-SUFFIX,stormfluxixx.com
+DOMAIN-SUFFIX,datapixelzzx.com
+DOMAIN-SUFFIX,ijklmnopqrst.com
+DOMAIN-SUFFIX,flexcloudyz.com
+DOMAIN-SUFFIX,dooquuequezi.com
+DOMAIN-SUFFIX,taishoopecei.com
+DOMAIN-SUFFIX,zeicaefiegoh.com
+DOMAIN-SUFFIX,zonerushappz.com
+DOMAIN-SUFFIX,techvortexz1.com
+DOMAIN-SUFFIX,alphawebzzz.com
+DOMAIN-SUFFIX,gliderboxxyy.com
+DOMAIN-SUFFIX,xionguamaqui.com
+DOMAIN-SUFFIX,gaetausohyei.com
+DOMAIN-SUFFIX,roongeimahwo.com
+DOMAIN-SUFFIX,kaiwaijaicai.com
+DOMAIN-SUFFIX,ourdvsss.com
+DOMAIN-SUFFIX,solseed.cn
+DOMAIN-SUFFIX,solseedr.cn
 
 # --- [百度系 (百度网盘/贴吧/爱奇艺联合节点)] ---
 DOMAIN-SUFFIX,pcdn.baidu.com
@@ -163,6 +191,22 @@ DOMAIN-SUFFIX,pkoplink.com
 DOMAIN-SUFFIX,yfcloud.com
 # PCDN (Sukka reject-no-drop / MosDNS)
 DOMAIN-SUFFIX,ietheivaicai.com
+# 臻选云 PCDN
+DOMAIN-SUFFIX,zhenxyun.cn
+DOMAIN-SUFFIX,zhenxcloud.cn
+DOMAIN-SUFFIX,zhenidc.cn
+DOMAIN-SUFFIX,zxycdn.cn
+DOMAIN-SUFFIX,zhenxuanidc.cn
+DOMAIN-SUFFIX,zhenxuancdn.cn
+DOMAIN-SUFFIX,zhenxuancloud.com
+# 派欧云 PCDN 调度与节点
+DOMAIN-SUFFIX,ppgslb.cn
+DOMAIN-SUFFIX,ppgslb.com
+DOMAIN-SUFFIX,pocedsgslb.com
+DOMAIN-SUFFIX,pyedsgslb.com
+DOMAIN-SUFFIX,ppiocdn.com
+DOMAIN-SUFFIX,ppiocdn.cn
+DOMAIN-SUFFIX,ppinfra.com
 
 # --- [数据统计与追踪 (友盟/Firebase等)] ---
 DOMAIN,ulogs.umeng.com
