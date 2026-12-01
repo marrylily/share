@@ -312,3 +312,16 @@ DOMAIN-SUFFIX,tlivesource.com
 DOMAIN-SUFFIX,voipstunt.com
 # 如不使用乐播投屏可取消下一行注释：
 # DOMAIN-SUFFIX,hpplay.cn
+
+# --- [B站/国内 App 裸 IP (HTTPDNS / 8000 / 7824 / 8079)] ---
+IP-CIDR,203.119.204.0/24,no-resolve
+IP-CIDR,203.119.206.0/24,no-resolve
+IP-CIDR,203.119.238.0/24,no-resolve
+IP-CIDR,211.154.235.100/32,no-resolve
+IP-CIDR,211.154.243.196/32,no-resolve
+IP-CIDR,211.154.245.66/32,no-resolve
+IP-CIDR,211.154.245.68/32,no-resolve
+IP-CIDR,183.247.185.59/32,no-resolve
+IP-CIDR,118.212.136.216/32,no-resolve
+IP-CIDR,106.13.246.57/32,no-resolve
+IP-CIDR,106.13.246.68/32,no-resolve
