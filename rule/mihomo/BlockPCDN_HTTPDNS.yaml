@@ -33,6 +33,8 @@ payload:
   - 'DOMAIN-KEYWORD,pcdn-volc'
   - 'DOMAIN-KEYWORD,mcdn-volc'
   - 'DOMAIN-KEYWORD,bytetos-p2p'
+  - 'DOMAIN-SUFFIX,ndcpp.com'
+  - 'DOMAIN,live-player-log-service.bytedance.com'
   - 'DOMAIN-SUFFIX,p2p.kuaishou.com'
   - 'DOMAIN-SUFFIX,mcdn.kuaishou.com'
   - 'DOMAIN-SUFFIX,pcdn.yximgs.com'
