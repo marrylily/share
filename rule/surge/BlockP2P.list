@@ -43,6 +43,8 @@ DOMAIN-KEYWORD,p2p-mcdn
 DOMAIN-KEYWORD,pcdn-volc
 DOMAIN-KEYWORD,mcdn-volc
 DOMAIN-KEYWORD,bytetos-p2p
+DOMAIN-SUFFIX,ndcpp.com
+DOMAIN,live-player-log-service.bytedance.com
 
 # --- [快手 (Kuaishou)] ---
 DOMAIN-SUFFIX,p2p.kuaishou.com
