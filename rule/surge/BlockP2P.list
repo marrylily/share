@@ -357,3 +357,9 @@ DOMAIN-SUFFIX,jsszftj.cn
 DOMAIN-SUFFIX,ldhy.click
 DOMAIN-SUFFIX,free-lbv6.idouyinvod.com
 DOMAIN-SUFFIX,free-lbv13.idouyinvod.com
+
+# --- [第三方伪装 PCDN / 字节家宽 PCDN / VoIP & RTC (2026-12-01 补全)] ---
+DOMAIN-KEYWORD,-ncdn
+DOMAIN-KEYWORD,voipfinderliveplay
+DOMAIN,liveca-rtclive.taobao.com
+DOMAIN,udns.weixin.qq.com
