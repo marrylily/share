@@ -348,3 +348,12 @@ IP-CIDR,117.144.238.29/32,no-resolve
 IP-CIDR,117.185.228.108/32,no-resolve
 IP-CIDR,122.9.15.129/32,no-resolve
 IP-CIDR,122.9.13.79/32,no-resolve
+
+# --- [伪装 / 边缘家宽 PCDN 域名 (2026-12-01 实测补充)] ---
+DOMAIN-SUFFIX,ctydoh.cn
+DOMAIN-SUFFIX,ctlcdn.net
+DOMAIN-SUFFIX,hbttl.cn
+DOMAIN-SUFFIX,jsszftj.cn
+DOMAIN-SUFFIX,ldhy.click
+DOMAIN-SUFFIX,free-lbv6.idouyinvod.com
+DOMAIN-SUFFIX,free-lbv13.idouyinvod.com
