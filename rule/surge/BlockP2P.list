@@ -325,3 +325,26 @@ IP-CIDR,183.247.185.59/32,no-resolve
 IP-CIDR,118.212.136.216/32,no-resolve
 IP-CIDR,106.13.246.57/32,no-resolve
 IP-CIDR,106.13.246.68/32,no-resolve
+
+# --- [高频单向 UDP / STUN / P2P 探测 IP (2026-12-01 实测提取)] ---
+IP-CIDR,122.14.229.39/32,no-resolve
+IP-CIDR,122.14.229.38/32,no-resolve
+IP-CIDR,111.13.134.131/32,no-resolve
+IP-CIDR,111.13.225.83/32,no-resolve
+IP-CIDR,106.63.15.91/32,no-resolve
+IP-CIDR,111.6.247.67/32,no-resolve
+IP-CIDR,59.111.179.213/32,no-resolve
+IP-CIDR,71.18.101.101/32,no-resolve
+IP-CIDR,101.47.81.229/32,no-resolve
+IP-CIDR,163.181.60.206/32,no-resolve
+IP-CIDR,43.175.22.42/32,no-resolve
+IP-CIDR,180.153.201.124/32,no-resolve
+
+# --- [HTTPDNS / 广告 / B站 P2P HTTPDNS 固定 IP] ---
+IP-CIDR,39.97.130.51/32,no-resolve
+IP-CIDR,122.9.7.134/32,no-resolve
+IP-CIDR,116.63.10.135/32,no-resolve
+IP-CIDR,117.144.238.29/32,no-resolve
+IP-CIDR,117.185.228.108/32,no-resolve
+IP-CIDR,122.9.15.129/32,no-resolve
+IP-CIDR,122.9.13.79/32,no-resolve
