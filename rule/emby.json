@@ -129,7 +129,8 @@
         "mygo2.agagag.eu.org  #MYGO追番服",
         "mygo3.agagag.eu.org  #MYGO追番服",
         "mygo.agagag.eu.org  #MYGO追番服",
-        "media.micu.hk  #micu"
+        "media.micu.hk  #micu",
+        "vipdc.covh.eu.org  #这只猫emby"
       ],
       "ip_cidr": [
         "185.150.18.40/32"
