@@ -362,3 +362,24 @@ DOMAIN-SUFFIX,free-lbv13.idouyinvod.com
 DOMAIN-KEYWORD,voipfinderliveplay
 DOMAIN,liveca-rtclive.taobao.com
 DOMAIN,udns.weixin.qq.com
+
+# --- [新增漏网 UDP / STUN / 探测节点 (2026-12-04 实测补充)] ---
+IP-CIDR,163.181.246.194/32,no-resolve
+IP-CIDR,163.181.246.192/32,no-resolve
+IP-CIDR,163.181.246.189/32,no-resolve
+IP-CIDR,163.181.60.208/32,no-resolve
+IP-CIDR,43.159.77.193/32,no-resolve
+IP-CIDR,43.159.235.61/32,no-resolve
+IP-CIDR,43.152.182.87/32,no-resolve
+IP-CIDR,43.152.3.190/32,no-resolve
+IP-CIDR,36.156.92.229/32,no-resolve
+IP-CIDR,111.172.236.82/32,no-resolve
+IP-CIDR,150.138.251.58/32,no-resolve
+IP-CIDR,107.155.1.212/32,no-resolve
+IP-CIDR,180.105.58.232/32,no-resolve
+IP-CIDR,61.155.39.21/32,no-resolve
+IP-CIDR,116.133.8.75/32,no-resolve
+DOMAIN,stun.cloudflare.com
+DOMAIN,stun.services.mozilla1.com
+DOMAIN-SUFFIX,nstool.zhuanzfx.com
+DOMAIN-SUFFIX,nstool.321fenx.com
