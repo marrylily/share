@@ -82,6 +82,10 @@ DOMAIN-KEYWORD,qyp2p
 DOMAIN-WILDCARD,stun*.chat.bilibili.com
 DOMAIN,stun.chat.bilibili.com
 DOMAIN,pcdn.biliapi.net
+# 精确域名：cm.bilibili.com 无现有规则覆盖；tracker 主机此前仅被 DOMAIN-KEYWORD,tracker 命中（名单无 biliapi.net 后缀）
+DOMAIN,cm.bilibili.com
+DOMAIN,tracker.chat.bilibili.com
+DOMAIN,ks-sh-tracker-02.biliapi.net
 DOMAIN-SUFFIX,mcdn.bilivideo.cn
 DOMAIN-SUFFIX,mcdn.bilivideo.com
 DOMAIN-SUFFIX,cn-mcdn.bilivideo.com
