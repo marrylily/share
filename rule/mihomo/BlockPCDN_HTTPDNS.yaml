@@ -301,6 +301,8 @@ payload:
   - 'DOMAIN,stun.services.mozilla1.com'
   - 'DOMAIN-SUFFIX,nstool.zhuanzfx.com'
   - 'DOMAIN-SUFFIX,nstool.321fenx.com'
+  - 'IP-CIDR,112.81.86.205/32,no-resolve'
+  - 'IP-CIDR,111.53.198.30/32,no-resolve'
   - 'DOMAIN,resolvers-cn.httpdns.aliyuncs.com'
   - 'IP-CIDR,203.107.1.0/24,no-resolve'
   - 'DOMAIN,httpsdns.baidu.com'
