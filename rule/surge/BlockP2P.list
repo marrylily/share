@@ -387,3 +387,8 @@ DOMAIN,stun.cloudflare.com
 DOMAIN,stun.services.mozilla1.com
 DOMAIN-SUFFIX,nstool.zhuanzfx.com
 DOMAIN-SUFFIX,nstool.321fenx.com
+
+# --- [2026-12-07 实测：小红书时段 UDP Port Map / 疑似打洞；同 /24 见 edith.xiaohongshu.com] ---
+IP-CIDR,112.81.86.205/32,no-resolve
+# --- [2026-12-07 实测：纯 IP 非常规端口 TCP，疑似 PCDN（与上同时段）] ---
+IP-CIDR,111.53.198.30/32,no-resolve
