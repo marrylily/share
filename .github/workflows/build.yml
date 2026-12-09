@@ -1,4 +1,4 @@
-name: Build emby SRS
+name: Build emby SRS and Clash YAML
 
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Convert Surge rules to sing-box JSON
+      - name: Convert Surge rules to sing-box JSON and Clash YAML
         run: python convert.py
 
       - name: Install sing-box
@@ -44,11 +44,13 @@ jobs:
           rm -f rule/emby.srs
           sing-box rule-set compile rule/emby.json --output rule/Cash/Egern/emby.srs
           test -s rule/Cash/Egern/emby.srs
+          sing-box rule-set decompile rule/Cash/Egern/emby.srs -o /tmp/emby.decompiled.json
+          python convert.py --check /tmp/emby.decompiled.json
 
-      - name: Commit generated SRS
+      - name: Commit generated SRS and Clash YAML
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add -A rule
-          git diff --cached --quiet || git commit -m "Build emby.srs"
+          git diff --cached --quiet || git commit -m "Build emby.srs and emby.yaml"
           git push origin HEAD:${{ github.ref_name }}
