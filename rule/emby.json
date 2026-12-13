@@ -36,7 +36,6 @@
         "flare.catlinks.co.uk",
         "jmsooo.com",
         "jmsuper.com",
-        "mini.cr18.eu.org",
         "nano.cr18.eu.org",
         "apopcloud.me",
         "sss.889393.xyz",
@@ -135,7 +134,8 @@
         "media.micu.hk",
         "vipdc.covh.eu.org",
         "13.yusen.cyou",
-        "emby.hellohk.me"
+        "emby.hellohk.me",
+        "mini.cr18.eu.org"
       ],
       "ip_cidr": [
         "185.150.18.40/32"
