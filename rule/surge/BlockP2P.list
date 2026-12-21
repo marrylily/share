@@ -13,6 +13,20 @@ URL-REGEX,.*live.*p2p.*
 URL-REGEX,announce\.php\?passkey=
 
 # --- [全局 HTTPDNS 拦截 (防 App 绕过系统 DNS 硬编码调度 PCDN)] ---
+# --- [补充常见 HTTPDNS 域名] ---
+DOMAIN,httpdns.weixin.qq.com,REJECT
+DOMAIN,httpdns.gslb.qq.com,REJECT
+DOMAIN,httpdns.qq.com,REJECT
+DOMAIN,httpdns.baidu.com,REJECT
+DOMAIN,httpdns.baidubce.com,REJECT
+DOMAIN,httpdns.bcelive.com,REJECT
+DOMAIN,httpdns.jd.com,REJECT
+DOMAIN,httpdns.browser.360.cn,REJECT
+DOMAIN,httpdns.yunxindns.com,REJECT
+DOMAIN,httpdns.ksyun.com,REJECT
+DOMAIN,httpdns.byteimg.com,REJECT
+DOMAIN,dns.bytedance.com,REJECT
+DOMAIN,httpdns.zijieapi.com,REJECT
 DOMAIN-KEYWORD,httpdns
 DOMAIN,dig.bdurl.net
 DOMAIN,dig.snssdk.com
