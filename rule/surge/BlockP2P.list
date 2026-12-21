@@ -394,3 +394,14 @@ IP-CIDR,112.81.86.205/32,no-resolve
 IP-CIDR,111.53.198.30/32,no-resolve
 DOMAIN-SUFFIX,adkwai.com  #快手
 DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com  #抖音
+
+# --- [拼多多 Titan / HTTPDNS / QUIC 回落] ---
+AND,((DOMAIN-SUFFIX,pinduoduo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,yangkeduo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,pinduoduo.com),(DOMAIN-KEYWORD,titan)),REJECT
+AND,((DOMAIN-SUFFIX,yangkeduo.com),(DOMAIN-KEYWORD,titan)),REJECT
+AND,((DOMAIN-SUFFIX,pinduoduo.com),(DOMAIN-KEYWORD,httpdns)),REJECT
+AND,((DOMAIN-SUFFIX,yangkeduo.com),(DOMAIN-KEYWORD,httpdns)),REJECT
+DOMAIN,t.pinduoduo.com,REJECT
+DOMAIN,t-a.pinduoduo.com,REJECT
+DOMAIN,t-b.pinduoduo.com,REJECT
