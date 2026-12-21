@@ -1,11 +1,28 @@
-#!name=拼多多去广告本地版
-#!desc=清理拼多多首页推荐卡片、活动弹窗和浮层。需配合本地脚本 pdd_clean.js。
+#!name=拼多多去广告与底栏精简
+#!desc=拦截 QUIC/Titan 强制走 HTTPS，去除底栏「多多视频」「聊天」及首页弹窗浮层
+
+[Rule]
+# 屏蔽 QUIC (UDP 443)，迫使业务接口降级走标准 TCP/HTTPS
+AND,((DOMAIN-SUFFIX,pinduoduo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+AND,((DOMAIN-SUFFIX,yangkeduo.com),(PROTOCOL,UDP),(DEST-PORT,443)),REJECT
+# 屏蔽拼多多 Titan 私有长连接与 HTTPDNS，防止绕过 Surge 域名解密
+AND,((DOMAIN-SUFFIX,pinduoduo.com),(DOMAIN-KEYWORD,titan)),REJECT
+AND,((DOMAIN-SUFFIX,yangkeduo.com),(DOMAIN-KEYWORD,titan)),REJECT
+AND,((DOMAIN-SUFFIX,pinduoduo.com),(DOMAIN-KEYWORD,httpdns)),REJECT
+AND,((DOMAIN-SUFFIX,yangkeduo.com),(DOMAIN-KEYWORD,httpdns)),REJECT
+DOMAIN,t.pinduoduo.com,REJECT
+DOMAIN,t-a.pinduoduo.com,REJECT
+DOMAIN,t-b.pinduoduo.com,REJECT
+
+[URL Rewrite]
+# 原脚本里未处理 nagato 弹窗聚合接口，直接用 Surge 内置规则返回空 JSON，省一次脚本调用
+^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/growth\/nagato\/app\/index\/gather - reject-dict
 
 [Script]
-拼多多首页卡片 = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/search_lego_m1_cards\/lego_view,requires-body=1,max-size=1048576,script-path=https://raw.githubusercontent.com/marrylily/share/main/JavaScript/pdd_clean.js
-拼多多首页模块 = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/(?:alexa\/(?:homepage\/hub|homepage\/config\/hub|cells\/hub\/)|george\/tab\/query_tab_list),requires-body=1,max-size=1048576,script-path=https://raw.githubusercontent.com/marrylily/share/main/JavaScript/pdd_clean.js
-拼多多首页弹窗 = type=http-response,pattern=^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather,requires-body=1,max-size=1048576,script-path=https://raw.githubusercontent.com/marrylily/share/main/JavaScript/pdd_clean.js
-拼多多页面弹层 = type=http-response,pattern=^https:\/\/m\.pinduoduo\.net\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json),requires-body=1,max-size=1048576,script-path=https://raw.githubusercontent.com/marrylily/share/main/JavaScript/pdd_clean.js
+# 如用本地脚本调试，把 script-path 改为本地文件名（例如 pdd_clean.js）
+拼多多首页卡片 = type=http-response,pattern=^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/search_lego_m1_cards\/lego_view,requires-body=1,max-size=-1,script-path=https://raw.githubusercontent.com/marrylily/share/main/JavaScript/pdd_clean.js
+拼多多首页模块 = type=http-response,pattern=^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/(?:alexa\/(?:homepage\/hub|homepage\/config\/hub|cells\/hub\/)|george\/tab\/query_tab_list),requires-body=1,max-size=-1,script-path=https://raw.githubusercontent.com/marrylily/share/main/JavaScript/pdd_clean.js
+拼多多页面弹层 = type=http-response,pattern=^https?:\/\/m\.(pinduoduo\.net|yangkeduo\.com)\/(?:vlayer_tab_popup\.html|mhu_lucky_prefetch\.json),requires-body=1,max-size=-1,script-path=https://raw.githubusercontent.com/marrylily/share/main/JavaScript/pdd_clean.js
 
 [MITM]
-hostname = %APPEND% api.pinduoduo.com, m.pinduoduo.net
+hostname = %APPEND% api.pinduoduo.com, api.yangkeduo.com, m.pinduoduo.net, m.yangkeduo.com
