@@ -14,19 +14,19 @@ URL-REGEX,announce\.php\?passkey=
 
 # --- [全局 HTTPDNS 拦截 (防 App 绕过系统 DNS 硬编码调度 PCDN)] ---
 # --- [补充常见 HTTPDNS 域名] ---
-DOMAIN,httpdns.weixin.qq.com,REJECT
-DOMAIN,httpdns.gslb.qq.com,REJECT
-DOMAIN,httpdns.qq.com,REJECT
-DOMAIN,httpdns.baidu.com,REJECT
-DOMAIN,httpdns.baidubce.com,REJECT
-DOMAIN,httpdns.bcelive.com,REJECT
-DOMAIN,httpdns.jd.com,REJECT
-DOMAIN,httpdns.browser.360.cn,REJECT
-DOMAIN,httpdns.yunxindns.com,REJECT
-DOMAIN,httpdns.ksyun.com,REJECT
-DOMAIN,httpdns.byteimg.com,REJECT
-DOMAIN,dns.bytedance.com,REJECT
-DOMAIN,httpdns.zijieapi.com,REJECT
+DOMAIN,httpdns.weixin.qq.com
+DOMAIN,httpdns.gslb.qq.com
+DOMAIN,httpdns.qq.com
+DOMAIN,httpdns.baidu.com
+DOMAIN,httpdns.baidubce.com
+DOMAIN,httpdns.bcelive.com
+DOMAIN,httpdns.jd.com
+DOMAIN,httpdns.browser.360.cn
+DOMAIN,httpdns.yunxindns.com
+DOMAIN,httpdns.ksyun.com
+DOMAIN,httpdns.byteimg.com
+DOMAIN,dns.bytedance.com
+DOMAIN,httpdns.zijieapi.com
 DOMAIN-KEYWORD,httpdns
 DOMAIN,dig.bdurl.net
 DOMAIN,dig.snssdk.com
@@ -406,14 +406,34 @@ DOMAIN-SUFFIX,nstool.321fenx.com
 IP-CIDR,112.81.86.205/32,no-resolve
 # --- [2026-12-07 实测：纯 IP 非常规端口 TCP，疑似 PCDN（与上同时段）] ---
 IP-CIDR,111.53.198.30/32,no-resolve
-DOMAIN-SUFFIX,adkwai.com  #快手
-DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com  #抖音
+ #快手
+DOMAIN-SUFFIX,adkwai.com 
+ #抖音
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com 
 
 # --- [拼多多 Titan / HTTPDNS / QUIC 回落] ---
-AND,((DOMAIN-SUFFIX,pinduoduo.com),(DOMAIN-KEYWORD,titan)),REJECT
-AND,((DOMAIN-SUFFIX,yangkeduo.com),(DOMAIN-KEYWORD,titan)),REJECT
-AND,((DOMAIN-SUFFIX,pinduoduo.com),(DOMAIN-KEYWORD,httpdns)),REJECT
-AND,((DOMAIN-SUFFIX,yangkeduo.com),(DOMAIN-KEYWORD,httpdns)),REJECT
-DOMAIN,t.pinduoduo.com,REJECT
-DOMAIN,t-a.pinduoduo.com,REJECT
-DOMAIN,t-b.pinduoduo.com,REJECT
+AND,((DOMAIN-SUFFIX,pinduoduo.com),(DOMAIN-KEYWORD,titan))
+AND,((DOMAIN-SUFFIX,yangkeduo.com),(DOMAIN-KEYWORD,titan))
+AND,((DOMAIN-SUFFIX,pinduoduo.com),(DOMAIN-KEYWORD,httpdns))
+AND,((DOMAIN-SUFFIX,yangkeduo.com),(DOMAIN-KEYWORD,httpdns))
+DOMAIN,t.pinduoduo.com
+DOMAIN,t-a.pinduoduo.com
+DOMAIN,t-b.pinduoduo.com
+# --- [补充：主流厂商 HTTPDNS 固定 IP (防 App 硬编码绕过 DNS)] ---
+# 腾讯 DNSPod HTTPDNS（注意：不是正常公共 DNS 119.29.29.29）
+IP-CIDR,119.29.29.98/32,no-resolve
+IP-CIDR,119.29.29.99/32,no-resolve
+# 阿里云 HTTPDNS 官方段
+IP-CIDR,203.107.1.0/24,no-resolve
+# 百度云 HTTPDNS（注意：不是正常公共 DNS 180.76.76.76）
+IP-CIDR,180.76.76.200/32,no-resolve
+
+# --- [补充：不含 "httpdns" 字样的 HTTPDNS 域名] ---
+DOMAIN,hdns.ksyun.com
+DOMAIN,dig.zjurl.cn
+DOMAIN,dns.weixin.qq.com
+DOMAIN,dns.vivo.com.cn
+
+# --- [补充：常见 WebRTC P2P CDN 厂商 (CDNBye / SwarmCloud)] ---
+DOMAIN-SUFFIX,cdnbye.com
+DOMAIN-SUFFIX,swarmcloud.net
