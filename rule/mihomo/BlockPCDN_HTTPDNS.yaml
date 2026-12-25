@@ -331,6 +331,8 @@ payload:
   - 'DOMAIN,dns.vivo.com.cn'
   - 'DOMAIN-SUFFIX,cdnbye.com'
   - 'DOMAIN-SUFFIX,swarmcloud.net'
+  - 'DOMAIN-SUFFIX,amdc.m.taobao.com'
+  - 'DOMAIN-SUFFIX,amdcopen.m.taobao.com'
   - 'DOMAIN,resolvers-cn.httpdns.aliyuncs.com'
   - 'DOMAIN,httpsdns.baidu.com'
   - 'IP-CIDR,180.76.76.112/32,no-resolve'
