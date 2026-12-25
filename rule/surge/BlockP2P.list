@@ -437,5 +437,4 @@ DOMAIN,dns.vivo.com.cn
 # --- [补充：常见 WebRTC P2P CDN 厂商 (CDNBye / SwarmCloud)] ---
 DOMAIN-SUFFIX,cdnbye.com
 DOMAIN-SUFFIX,swarmcloud.net
-DOMAIN-SUFFIX,amdc.m.taobao.com
-DOMAIN-SUFFIX,amdcopen.m.taobao.com
+
